@@ -1,5 +1,5 @@
 # MaClicker
-MaClicker is a simple auto clicker for your Mac. It was built with swift and requires macOS 10.13 High Sierra or higher. It is possible to achieve up to 100 clicks per second.
+MaClicker is a simple auto clicker for your Mac. It was built with Swift and requires macOS 12 Monterey or later. It is possible to achieve up to 100 clicks per second.
 <br>
 ![](images/program.png)
 <br>
@@ -23,7 +23,9 @@ This mode enables the auto clicker while the activation key is held.
 This mode simply holds the selected mouse button (enable/disable with activation key).
 
 ### Select activation key
-You need to select an activation key to use the auto clicker.
+Click Select and press a key on its own or with ⌃ Control, ⌥ Option, ⇧ Shift or ⌘ Command. For example, hold ⌘ and press K to set ⌘K. Press Esc to cancel.
+
+Use the exact shortcut to activate the clicker. In Hold mode, releasing the key or any required modifier stops clicking.
 
 ### Select mouse button
 Currently, you can choose between two mouse buttons to use:
@@ -31,7 +33,7 @@ Currently, you can choose between two mouse buttons to use:
 - Right mouse button <br>
 
 ### Select clicks per second (click speed)
-You can select how many clicks per second should be pressed.
+Choose a speed from 1 to 100 clicks per second.
 
 ### Select click limit
 You can enable and set a click limit. The auto clicker stops when the limit got reached.

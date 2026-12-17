@@ -279,6 +279,7 @@
                                     </segments>
                                 </segmentedCell>
                                 <connections>
+                                    <action selector="modeOrButtonChanged:" target="XfG-lQ-9wD" id="i88-su-Hna"/>
                                     <binding destination="ItM-Zv-1cj" name="selectedIndex" keyPath="values.ModeIndex" id="zTS-Tt-9im"/>
                                 </connections>
                             </segmentedControl>
@@ -298,20 +299,13 @@
                                     <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
                             </textField>
-                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="mK0-F2-3ay">
-                                <rect key="frame" x="178" y="142" width="62" height="16"/>
-                                <textFieldCell key="cell" lineBreakMode="clipping" alignment="center" title="keyLabel" id="lRt-rp-eak">
+                            <textField focusRingType="none" horizontalHuggingPriority="249" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="mK0-F2-3ay">
+                                <rect key="frame" x="140" y="142" width="138" height="16"/>
+                                <textFieldCell key="cell" lineBreakMode="clipping" alignment="center" title="" id="lRt-rp-eak">
                                     <font key="font" metaFont="system"/>
                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                                     <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
-                                <connections>
-                                    <binding destination="ItM-Zv-1cj" name="value" keyPath="values.ActivationKey" id="igi-xK-j1c">
-                                        <dictionary key="options">
-                                            <string key="NSValueTransformerName">KeyCodeToCharTransformer</string>
-                                        </dictionary>
-                                    </binding>
-                                </connections>
                             </textField>
                             <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="hUF-hi-xJW">
                                 <rect key="frame" x="281" y="133" width="115" height="32"/>
@@ -344,6 +338,7 @@
                                     </menu>
                                 </popUpButtonCell>
                                 <connections>
+                                    <action selector="modeOrButtonChanged:" target="XfG-lQ-9wD" id="L22-Gw-n9F"/>
                                     <binding destination="ItM-Zv-1cj" name="selectedIndex" keyPath="values.MouseButtonIndex" id="I8z-tk-8r3"/>
                                 </connections>
                             </popUpButton>
@@ -492,7 +487,7 @@
                             <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="rjL-fk-42N" secondAttribute="trailing" constant="20" id="CWF-T5-VV0"/>
                             <constraint firstAttribute="bottom" secondItem="yF2-LK-Bwj" secondAttribute="bottom" constant="20" id="GXz-ob-JWm"/>
                             <constraint firstAttribute="trailing" secondItem="Ham-rN-COt" secondAttribute="trailing" constant="20" id="HI5-ua-gwn"/>
-                            <constraint firstItem="hUF-hi-xJW" firstAttribute="leading" secondItem="mK0-F2-3ay" secondAttribute="trailing" constant="50" id="JWA-FQ-WKM"/>
+                            <constraint firstItem="hUF-hi-xJW" firstAttribute="leading" secondItem="mK0-F2-3ay" secondAttribute="trailing" constant="12" id="JWA-FQ-WKM"/>
                             <constraint firstItem="Aqe-jd-aN4" firstAttribute="leading" secondItem="PQq-Mh-Poy" secondAttribute="trailing" constant="5" id="Koc-7W-jGI"/>
                             <constraint firstItem="PQq-Mh-Poy" firstAttribute="top" secondItem="3Wg-Ut-OfI" secondAttribute="bottom" constant="5" id="NJi-W0-GCd"/>
                             <constraint firstItem="3Wg-Ut-OfI" firstAttribute="leading" secondItem="ttK-r0-sQh" secondAttribute="trailing" constant="50" id="NRa-qJ-ogc"/>
@@ -518,7 +513,7 @@
                             <constraint firstItem="3Wg-Ut-OfI" firstAttribute="top" secondItem="Ham-rN-COt" secondAttribute="bottom" constant="7" id="mzQ-7Z-bDf"/>
                             <constraint firstItem="De7-JV-Dde" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" constant="20" id="n7B-Ia-bpe"/>
                             <constraint firstItem="z9d-0c-PLF" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" constant="20" id="nwe-80-4QL"/>
-                            <constraint firstItem="mK0-F2-3ay" firstAttribute="leading" secondItem="VUm-TD-SSW" secondAttribute="trailing" constant="50" id="oJ5-lb-KKI"/>
+                            <constraint firstItem="mK0-F2-3ay" firstAttribute="leading" secondItem="VUm-TD-SSW" secondAttribute="trailing" constant="12" id="oJ5-lb-KKI"/>
                             <constraint firstAttribute="bottom" secondItem="FBz-7g-INF" secondAttribute="bottom" constant="20" symbolic="YES" id="pZ7-R7-DMM"/>
                             <constraint firstItem="rjL-fk-42N" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" constant="120" id="qEJ-zi-2ij"/>
                             <constraint firstAttribute="trailing" secondItem="Aqe-jd-aN4" secondAttribute="trailing" constant="20" id="rJB-XP-tHc"/>
@@ -527,6 +522,7 @@
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="activationKeyLabel" destination="mK0-F2-3ay" id="igi-xK-j1c"/>
                         <outlet property="cpsStepper" destination="JnW-Dg-bBy" id="LvM-Q3-UfU"/>
                         <outlet property="cpsTextField" destination="3Wg-Ut-OfI" id="afW-vm-zpS"/>
                         <outlet property="limitStepper" destination="Aqe-jd-aN4" id="SFZ-Sr-kZa"/>
@@ -547,11 +543,11 @@
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
                             <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="cKh-R0-Io0">
-                                <rect key="frame" x="29" y="39" width="142" height="32"/>
+                                <rect key="frame" x="15" y="39" width="170" height="32"/>
                                 <textFieldCell key="cell" selectable="YES" alignment="center" allowsEditingTextAttributes="YES" id="lh7-Io-tAg">
                                     <font key="font" metaFont="system"/>
-                                    <string key="title">Taste drücken.
-ESC um abzubrechen.</string>
+                                    <string key="title">Taste oder Kürzel drücken.
+Esc zum Abbrechen.</string>
                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                                     <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
