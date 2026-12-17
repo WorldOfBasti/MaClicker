@@ -12,7 +12,7 @@ import Cocoa
 class AppDelegate: NSObject, NSApplicationDelegate {
     let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     let popover = NSPopover()
-    var autoClicker: AutoClicker?
+    private let autoClicker = AutoClicker()
     
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         // Set default UserDefaults
@@ -21,6 +21,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             "LimitEnabled" : false,
             "ClickLimit": 100
         ])
+        ClickSpeed.normalize()
         
         // Set up menubar icon
         let icon = NSImage(named: "MenubarIcon")
@@ -32,11 +33,22 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         
         let storyBoard = NSStoryboard(name: "Main", bundle: nil)
         guard let viewController = storyBoard.instantiateController(withIdentifier: "ViewController") as? MainViewController else { fatalError("Unable to find ViewController!") }
+        viewController.stopClicking = autoClicker.stop
         popover.contentViewController = viewController
         popover.behavior = .transient
         
-        // Initialize AutoClicker
-        autoClicker = AutoClicker()
+        let keyEvents: NSEvent.EventTypeMask = [.keyDown, .keyUp, .flagsChanged]
+        NSEvent.addGlobalMonitorForEvents(matching: keyEvents) { [autoClicker] event in
+            autoClicker.handleKeyEvent(event)
+        }
+        // Local presses can cancel a stale shortcut, but must never start one.
+        NSEvent.addLocalMonitorForEvents(matching: keyEvents) { [autoClicker] event in
+            autoClicker.handleKeyEvent(event, allowActivation: false)
+            return event
+        }
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [autoClicker] _ in
+            autoClicker.stop()
+        }
         
         // Listen for clicker status changes
         NotificationCenter.default.addObserver(self, selector: #selector(clickerStatusChanged), name: .clickerStatusChanged, object: nil)
@@ -52,6 +64,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
     
+    func applicationWillTerminate(_ notification: Notification) {
+        autoClicker.stop()
+    }
+
     func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool {
         return true
     }

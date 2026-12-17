@@ -6,147 +6,131 @@
 //  Github: https://github.com/WorldOfBasti
 //
 
-import Foundation
 import AppKit
-import Sauce
+
+enum ClickSpeed {
+    static let range = 1...100
+
+    @discardableResult
+    static func normalize(_ value: Int? = nil, in defaults: UserDefaults = .standard) -> Int {
+        let saved = defaults.integer(forKey: "ClicksPerSecond")
+        let speed = min(range.upperBound, max(range.lowerBound, value ?? saved))
+        if speed != saved { defaults.set(speed, forKey: "ClicksPerSecond") }
+        return speed
+    }
+}
 
 final class AutoClicker {
-    private var activationKey: Key?        { Key(QWERTYKeyCode: UserDefaults.standard.integer(forKey: "ActivationKey")) }
-    private var mode: ClickerMode          { ClickerMode(rawValue: UserDefaults.standard.integer(forKey: "ModeIndex")) ?? .toggle }
-    private var useClickLimit: Bool        { UserDefaults.standard.bool(forKey: "LimitEnabled") }
-    private var clickLimit: Int            { UserDefaults.standard.integer(forKey: "ClickLimit") }
-    private var mouseButton: CGMouseButton { UserDefaults.standard.integer(forKey: "MouseButtonIndex") == 1 ? .right : .left }
-    private var cps: Int                   { UserDefaults.standard.integer(forKey: "ClicksPerSecond") }
-    
+    private var mode: ClickerMode { ClickerMode(rawValue: defaults.integer(forKey: "ModeIndex")) ?? .toggle }
+    private var mouseButton: CGMouseButton { defaults.integer(forKey: "MouseButtonIndex") == 1 ? .right : .left }
+
+    private let defaults: UserDefaults
+    private let post: (CGEvent) -> Void
+    private var pressed: (code: CGKeyCode, mode: ClickerMode, modifiers: NSEvent.ModifierFlags)?
     private var clickerTimer: Timer?
     private var clickCount = 0
-    private var isLocked = false
-    
+    private var lockedButton: CGMouseButton?
+
     var isActive: Bool {
-        clickerTimer != nil || isLocked
+        clickerTimer != nil || lockedButton != nil
     }
-    
-    init() {
-        setupListeners()
+
+    init(defaults: UserDefaults = .standard, post: @escaping (CGEvent) -> Void = { $0.post(tap: .cghidEventTap) }) {
+        self.defaults = defaults
+        self.post = post
     }
-    
-    
-    /// Listen for key pressed/released events
-    private func setupListeners() {
-        NSEvent.addGlobalMonitorForEvents(matching: [.keyDown]) { (event) in
-            if Sauce.shared.key(for: Int(event.keyCode)) == self.activationKey {
-                self.keyDown()
+
+    func handleKeyEvent(_ event: NSEvent, allowActivation: Bool = true) {
+        switch event.type {
+        case .keyDown where !event.isARepeat:
+            // A fresh press of the same key supersedes a lost key-up.
+            if pressed?.code == event.keyCode {
+                if pressed?.mode == .hold { stop() }
+                pressed = nil
             }
-        }
-        
-        NSEvent.addGlobalMonitorForEvents(matching: [.keyUp]) { event in
-            if Sauce.shared.key(for: Int(event.keyCode)) == self.activationKey {
-                self.keyUp()
+            guard allowActivation, let shortcut = ActivationKey(defaults: defaults),
+                  shortcut.matches(event) else { return }
+
+            let mode = self.mode
+            switch mode {
+            case .toggle:
+                if isActive { stop() } else { startClicker() }
+            case .hold, .lock:
+                pressed = (event.keyCode, mode, shortcut.modifiers)
+                if mode == .hold { startClicker() }
             }
-        }
-    }
-    
-    /// Handles key down event based on selected mode
-    private func keyDown() {
-        if mode == .toggle {
-            toggleClicker()
-        } else if mode == .hold {
-            startClicker()
-        }
-    }
-    
-    /// Handles key up event based on selected mode
-    private func keyUp() {
-        if mode == .hold {
-            stopClicker()
-        } else if mode == .lock {
-            toggleLock()
-        }
-    }
-    
-    /// Starts clicker
-    private func startClicker() {
-        if clickerTimer == nil {
-            clickerTimer = Timer.scheduledTimer(timeInterval: 1.0 / Double(cps), target: self, selector: #selector(clickerTimerFired), userInfo: nil, repeats: true)
+
+        case .flagsChanged:
+            if let pressed = pressed, pressed.mode == .hold,
+               !event.modifierFlags.isSuperset(of: pressed.modifiers) {
+                stop()
+            }
+
+        case .keyUp where pressed?.code == event.keyCode:
+            // The matching key can be released after its modifiers.
+            guard pressed?.mode == .lock, mode == .lock, !isActive else {
+                stop()
+                return
+            }
+            pressed = nil
+            let button = mouseButton
+            lockedButton = button
+            send(button, down: true)
             notifyStatusChanged()
+
+        default:
+            break
         }
     }
-    
-    /// Stops clicker and resets limit click counter
-    private func stopClicker() {
+
+    func stop() {
+        pressed = nil
+        guard isActive else { return }
         clickerTimer?.invalidate()
         clickerTimer = nil
         clickCount = 0
-        notifyStatusChanged()
-    }
-    
-    /// Toggles clicker (when in toggle mode)
-    private func toggleClicker() {
-        if clickerTimer == nil {
-            startClicker()
-        } else {
-            stopClicker()
-        }
-    }
-    
-    /// Toggles mouse button lock
-    private func toggleLock() {
-        // Release buttons to prevent bugs after switching modes
-        releaseAllButtons()
-        
-        if isLocked {
-            postMouseEvent(type:  mouseButton == .right ? .rightMouseUp : .leftMouseUp)
-            isLocked = false
-        } else {
-            postMouseEvent(type: mouseButton == .right ? .rightMouseDown : .leftMouseDown)
-            isLocked = true
+        if let button = lockedButton {
+            send(button, down: false)
+            lockedButton = nil
         }
         notifyStatusChanged()
     }
-    
-    
-    /// Releases both mouse buttons
-    private func releaseAllButtons() {
-        postMouseEvent(type: .leftMouseUp)
-        postMouseEvent(type: .rightMouseUp)
-    }
-    
-    /// Clicker timer callback (used for toggle and hold option, to perform clicks at the set cps/interval)
-    @objc private func clickerTimerFired(timer: Timer) {
-        DispatchQueue.global(qos: DispatchQoS.background.qosClass).async {
-            if self.mode == .toggle && self.useClickLimit && self.clickCount + 1 > self.clickLimit {
-                self.stopClicker()
-                return
-            }
-            
-            // Release buttons to prevent bugs after switching modes
-            self.releaseAllButtons()
-            
-            self.postMouseEvent(type: self.mouseButton == .right ? .rightMouseDown : .leftMouseDown)
-            self.postMouseEvent(type: self.mouseButton == .left ? .leftMouseUp : .leftMouseUp)
-            self.clickCount += 1
+
+    private func startClicker() {
+        guard !isActive else { return }
+        let cps = ClickSpeed.normalize(in: defaults)
+        clickerTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / Double(cps), repeats: true) { [weak self] _ in
+            self?.click()
         }
+        notifyStatusChanged()
     }
-    
-    /// Sends mouse event based on type and selected mouse button
-    /// - Parameters:
-    ///     - type: Type of mouse event (e.g.: leftMouseDown, leftMouseUp, ...)
-    private func postMouseEvent(type: CGEventType) {
-        var mouseLocation = NSEvent.mouseLocation
-        mouseLocation.y = NSHeight(NSScreen.screens[0].frame) - mouseLocation.y
-        
-        let point = CGPoint(x: mouseLocation.x, y: mouseLocation.y)
-        let event = CGEvent(mouseEventSource: nil, mouseType: type, mouseCursorPosition: point, mouseButton: mouseButton)
-        
-        event?.post(tap: .cghidEventTap)
+
+    // Keep the entire click on the same run loop as key-up and timer cancellation.
+    private func click() {
+        let limited = mode == .toggle && defaults.bool(forKey: "LimitEnabled")
+        let limit = defaults.integer(forKey: "ClickLimit")
+        if limited && clickCount >= limit { return stop() }
+        let button = mouseButton
+        send(button, down: true)
+        send(button, down: false)
+        clickCount += 1
+        if limited && clickCount >= limit { stop() }
     }
-    
-    /// Posts notification when clicker status changes
+
+    private func send(_ button: CGMouseButton, down: Bool) {
+        let type: CGEventType = button == .right
+            ? (down ? .rightMouseDown : .rightMouseUp)
+            : (down ? .leftMouseDown : .leftMouseUp)
+        guard let point = CGEvent(source: nil)?.location,
+              let event = CGEvent(mouseEventSource: nil, mouseType: type, mouseCursorPosition: point, mouseButton: button) else { return }
+        post(event)
+    }
+
     private func notifyStatusChanged() {
         NotificationCenter.default.post(name: .clickerStatusChanged, object: nil, userInfo: ["isActive": isActive])
     }
 }
+
 extension Notification.Name {
     static let clickerStatusChanged = Notification.Name("clickerStatusChanged")
 }
-
