@@ -6,34 +6,27 @@
 //  Github: https://github.com/WorldOfBasti
 //
 
-import Foundation
 import AppKit
 
-protocol KeyPopoverViewControllerDelegate {
-    func keySelected(keyCode: uint16, modifiers: NSEvent.ModifierFlags)
-}
+final class KeyPopoverViewController: NSViewController {
+    var onSelection: ((ActivationKey?) -> Void)?
+    private var monitor: Any?
 
-class KeyPopoverViewController: NSViewController {
-    var delegate: KeyPopoverViewControllerDelegate?
-    var monitor: Any?
-        
     override func viewWillAppear() {
         super.viewWillAppear()
-                
-        // Add handler for key events
-        monitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown], handler: self.handler)
+        monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            if !event.isARepeat {
+                self?.onSelection?(ActivationKey(event: event))
+            }
+            return nil
+        }
     }
-    
-    lazy var handler: (NSEvent) -> NSEvent? = { (event) in
-        let relevantModifiers = event.modifierFlags.intersection([.command, .option, .shift, .control])
-        self.delegate?.keySelected(keyCode: event.keyCode, modifiers: relevantModifiers)
-        return nil
-    }
-    
+
     override func viewWillDisappear() {
         super.viewWillDisappear()
-        
-        // Remove handler for key events
-        NSEvent.removeMonitor(monitor!)
+        if let monitor = monitor {
+            NSEvent.removeMonitor(monitor)
+            self.monitor = nil
+        }
     }
 }
