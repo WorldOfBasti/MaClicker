@@ -51,4 +51,4 @@ If you want to build MaClicker from source, follow these steps:
 - The [Sparkle project](https://sparkle-project.org), for the update process
 
 ## Want to support this project?
-The best way to support this project is to create issues and sending pull requests. Alternatively, you can translate the program to [other languages](https://github.com/WorldOfBasti/MaClicker/blob/master/src/MaClicker/en.lproj/Main.storyboard).
+The best way to support this project is to create issues and sending pull requests. Alternatively, you can translate the program to [other languages](src/MaClicker/Resources/).

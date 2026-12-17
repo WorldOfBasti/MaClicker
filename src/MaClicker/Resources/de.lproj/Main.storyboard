@@ -495,27 +495,27 @@
                         <constraints>
                             <constraint firstAttribute="trailing" secondItem="hUF-hi-xJW" secondAttribute="trailing" constant="20" id="3jN-FQ-w92"/>
                             <constraint firstItem="ttK-r0-sQh" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" constant="20" id="4Rb-rp-av8"/>
-                            <constraint firstItem="9j5-oa-LTH" firstAttribute="top" secondItem="VUm-TD-SSW" secondAttribute="bottom" constant="10" id="6TB-TI-bSC"/>
+                            <constraint firstItem="9j5-oa-LTH" firstAttribute="centerY" secondItem="Ham-rN-COt" secondAttribute="centerY" id="6TB-TI-bSC"/>
                             <constraint firstItem="rjL-fk-42N" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="De7-JV-Dde" secondAttribute="trailing" constant="20" id="6b3-j4-ayM"/>
                             <constraint firstItem="JnW-Dg-bBy" firstAttribute="top" secondItem="Ham-rN-COt" secondAttribute="bottom" constant="7" id="7DG-Az-sRo"/>
                             <constraint firstItem="Aqe-jd-aN4" firstAttribute="top" secondItem="JnW-Dg-bBy" secondAttribute="bottom" constant="6" id="8pX-f5-o0B"/>
-                            <constraint firstItem="De7-JV-Dde" firstAttribute="top" secondItem="m2S-Jp-Qdl" secondAttribute="top" constant="22" id="BA3-6K-sYU"/>
+                            <constraint firstItem="De7-JV-Dde" firstAttribute="centerY" secondItem="rjL-fk-42N" secondAttribute="centerY" id="BA3-6K-sYU"/>
                             <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="rjL-fk-42N" secondAttribute="trailing" constant="20" id="CWF-T5-VV0"/>
                             <constraint firstAttribute="bottom" secondItem="yF2-LK-Bwj" secondAttribute="bottom" constant="20" id="GXz-ob-JWm"/>
                             <constraint firstAttribute="trailing" secondItem="Ham-rN-COt" secondAttribute="trailing" constant="20" id="HI5-ua-gwn"/>
                             <constraint firstItem="hUF-hi-xJW" firstAttribute="leading" secondItem="mK0-F2-3ay" secondAttribute="trailing" constant="12" id="JWA-FQ-WKM"/>
                             <constraint firstItem="Aqe-jd-aN4" firstAttribute="leading" secondItem="PQq-Mh-Poy" secondAttribute="trailing" constant="5" id="Koc-7W-jGI"/>
-                            <constraint firstItem="PQq-Mh-Poy" firstAttribute="top" secondItem="3Wg-Ut-OfI" secondAttribute="bottom" constant="5" id="NJi-W0-GCd"/>
+                            <constraint firstItem="PQq-Mh-Poy" firstAttribute="centerY" secondItem="Aqe-jd-aN4" secondAttribute="centerY" id="NJi-W0-GCd"/>
                             <constraint firstItem="3Wg-Ut-OfI" firstAttribute="leading" secondItem="ttK-r0-sQh" secondAttribute="trailing" constant="50" id="NRa-qJ-ogc"/>
                             <constraint firstAttribute="trailing" secondItem="JnW-Dg-bBy" secondAttribute="trailing" constant="20" symbolic="YES" id="Pec-VD-TUB"/>
                             <constraint firstItem="DNQ-Va-jBj" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" constant="20" id="Pz2-e9-41o"/>
                             <constraint firstItem="Ham-rN-COt" firstAttribute="top" secondItem="hUF-hi-xJW" secondAttribute="bottom" constant="7" id="QrZ-Mo-gnw"/>
-                            <constraint firstItem="mK0-F2-3ay" firstAttribute="top" secondItem="m2S-Jp-Qdl" secondAttribute="top" constant="72" id="S2J-ZL-MgQ"/>
+                            <constraint firstItem="mK0-F2-3ay" firstAttribute="centerY" secondItem="hUF-hi-xJW" secondAttribute="centerY" id="S2J-ZL-MgQ"/>
                             <constraint firstItem="Ham-rN-COt" firstAttribute="leading" secondItem="9j5-oa-LTH" secondAttribute="trailing" constant="50" id="UQs-p5-xOX"/>
                             <constraint firstAttribute="trailing" secondItem="yF2-LK-Bwj" secondAttribute="trailing" constant="20" id="Uoi-Ar-CnI"/>
                             <constraint firstItem="PQq-Mh-Poy" firstAttribute="leading" secondItem="hZZ-OL-P6s" secondAttribute="trailing" constant="5" id="W16-Aj-XWd"/>
-                            <constraint firstAttribute="bottom" secondItem="DNQ-Va-jBj" secondAttribute="bottom" constant="20" id="WBK-AU-HAd"/>
-                            <constraint firstItem="VUm-TD-SSW" firstAttribute="top" secondItem="De7-JV-Dde" secondAttribute="bottom" constant="35" id="WF1-zz-Zv8"/>
+                            <constraint firstItem="DNQ-Va-jBj" firstAttribute="centerY" secondItem="yF2-LK-Bwj" secondAttribute="centerY" id="WBK-AU-HAd"/>
+                            <constraint firstItem="VUm-TD-SSW" firstAttribute="centerY" secondItem="hUF-hi-xJW" secondAttribute="centerY" id="WF1-zz-Zv8"/>
                             <constraint firstItem="FBz-7g-INF" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="DNQ-Va-jBj" secondAttribute="trailing" constant="50" id="XZX-Y3-8yB"/>
                             <constraint firstItem="Tgp-Wg-a4L" firstAttribute="leading" secondItem="z9d-0c-PLF" secondAttribute="leading" id="3xl-qi-fy1"/>
                             <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="Tgp-Wg-a4L" secondAttribute="trailing" constant="20" id="NPV-oQ-Nul"/>
@@ -525,18 +525,18 @@
                             <constraint firstItem="JnW-Dg-bBy" firstAttribute="leading" secondItem="3Wg-Ut-OfI" secondAttribute="trailing" constant="5" id="bGV-IF-37i"/>
                             <constraint firstItem="VUm-TD-SSW" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" constant="20" id="bmq-qv-a5h"/>
                             <constraint firstItem="yF2-LK-Bwj" firstAttribute="leading" secondItem="FBz-7g-INF" secondAttribute="trailing" constant="7" id="gGT-O2-xxp"/>
-                            <constraint firstItem="hZZ-OL-P6s" firstAttribute="top" secondItem="Ham-rN-COt" secondAttribute="bottom" constant="36" id="ghN-j5-5yY"/>
-                            <constraint firstItem="z9d-0c-PLF" firstAttribute="top" secondItem="ttK-r0-sQh" secondAttribute="bottom" constant="10" id="hnb-Tz-4cI"/>
+                            <constraint firstItem="hZZ-OL-P6s" firstAttribute="centerY" secondItem="PQq-Mh-Poy" secondAttribute="centerY" id="ghN-j5-5yY"/>
+                            <constraint firstItem="z9d-0c-PLF" firstAttribute="centerY" secondItem="PQq-Mh-Poy" secondAttribute="centerY" id="hnb-Tz-4cI"/>
                             <constraint firstItem="hUF-hi-xJW" firstAttribute="top" secondItem="m2S-Jp-Qdl" secondAttribute="top" constant="70" id="hoD-Qd-2zg"/>
                             <constraint firstItem="rjL-fk-42N" firstAttribute="top" secondItem="m2S-Jp-Qdl" secondAttribute="top" constant="20" id="mgF-iF-O7Q"/>
-                            <constraint firstItem="3Wg-Ut-OfI" firstAttribute="top" secondItem="Ham-rN-COt" secondAttribute="bottom" constant="7" id="mzQ-7Z-bDf"/>
+                            <constraint firstItem="3Wg-Ut-OfI" firstAttribute="centerY" secondItem="JnW-Dg-bBy" secondAttribute="centerY" id="mzQ-7Z-bDf"/>
                             <constraint firstItem="De7-JV-Dde" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" constant="20" id="n7B-Ia-bpe"/>
                             <constraint firstItem="z9d-0c-PLF" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" constant="20" id="nwe-80-4QL"/>
                             <constraint firstItem="mK0-F2-3ay" firstAttribute="leading" secondItem="VUm-TD-SSW" secondAttribute="trailing" constant="12" id="oJ5-lb-KKI"/>
                             <constraint firstAttribute="bottom" secondItem="FBz-7g-INF" secondAttribute="bottom" constant="20" symbolic="YES" id="pZ7-R7-DMM"/>
                             <constraint firstItem="rjL-fk-42N" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" constant="120" id="qEJ-zi-2ij"/>
                             <constraint firstAttribute="trailing" secondItem="Aqe-jd-aN4" secondAttribute="trailing" constant="20" id="rJB-XP-tHc"/>
-                            <constraint firstItem="ttK-r0-sQh" firstAttribute="top" secondItem="9j5-oa-LTH" secondAttribute="bottom" constant="10" id="vIM-yd-Vgu"/>
+                            <constraint firstItem="ttK-r0-sQh" firstAttribute="centerY" secondItem="3Wg-Ut-OfI" secondAttribute="centerY" id="vIM-yd-Vgu"/>
                             <constraint firstItem="hZZ-OL-P6s" firstAttribute="leading" secondItem="z9d-0c-PLF" secondAttribute="trailing" constant="50" id="zue-il-U2p"/>
                         </constraints>
                     </view>
