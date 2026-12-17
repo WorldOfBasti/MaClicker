@@ -1,5 +1,5 @@
 # MaClicker
-MaClicker is a simple auto clicker for your Mac. It was built with swift and requires macOS 10.13 High Sierra or higher. It is possible to achieve up to 100 clicks per second.
+MaClicker is a simple auto clicker for your Mac. It was built with Swift and requires macOS 12 Monterey or later. It is possible to achieve up to 100 clicks per second.
 <br>
 ![](images/program.png)
 <br>
