@@ -35,6 +35,8 @@ Currently, you can choose between two mouse buttons to use:
 ### Select clicks per second (click speed)
 Choose a speed from 1 to 100 clicks per second.
 
+Enable **Show clicks per second in menu bar** to see the average since clicking started in Toggle or Hold mode. The number disappears when clicking stops.
+
 ### Select click limit
 You can enable and set a click limit. The auto clicker stops when the limit got reached.
 

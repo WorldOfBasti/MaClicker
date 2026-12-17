@@ -20,23 +20,32 @@ enum ClickSpeed {
     }
 }
 
+@MainActor
 final class AutoClicker {
     private var mode: ClickerMode { ClickerMode(rawValue: defaults.integer(forKey: "ModeIndex")) ?? .toggle }
     private var mouseButton: CGMouseButton { defaults.integer(forKey: "MouseButtonIndex") == 1 ? .right : .left }
 
     private let defaults: UserDefaults
+    private let uptime: () -> TimeInterval
     private let post: (CGEvent) -> Void
     private var pressed: (code: CGKeyCode, mode: ClickerMode, modifiers: NSEvent.ModifierFlags)?
     private var clickerTimer: Timer?
     private var clickCount = 0
+    private var clickStartTime: TimeInterval = 0
+    private var lastCPSUpdate: TimeInterval = 0
     private var lockedButton: CGMouseButton?
+
+    var onCPSUpdate: ((Double?) -> Void)?
 
     var isActive: Bool {
         clickerTimer != nil || lockedButton != nil
     }
 
-    init(defaults: UserDefaults = .standard, post: @escaping (CGEvent) -> Void = { $0.post(tap: .cghidEventTap) }) {
+    init(defaults: UserDefaults = .standard,
+         uptime: @escaping () -> TimeInterval = { ProcessInfo.processInfo.systemUptime },
+         post: @escaping (CGEvent) -> Void = { $0.post(tap: .cghidEventTap) }) {
         self.defaults = defaults
+        self.uptime = uptime
         self.post = post
     }
 
@@ -74,8 +83,9 @@ final class AutoClicker {
             }
             pressed = nil
             let button = mouseButton
+            guard let down = mouseEvent(button, down: true) else { return }
             lockedButton = button
-            send(button, down: true)
+            post(down)
             notifyStatusChanged()
 
         default:
@@ -90,8 +100,10 @@ final class AutoClicker {
         clickerTimer = nil
         clickCount = 0
         if let button = lockedButton {
-            send(button, down: false)
+            if let up = mouseEvent(button, down: false) { post(up) }
             lockedButton = nil
+        } else {
+            onCPSUpdate?(nil)
         }
         notifyStatusChanged()
     }
@@ -99,8 +111,10 @@ final class AutoClicker {
     private func startClicker() {
         guard !isActive else { return }
         let cps = ClickSpeed.normalize(in: defaults)
+        clickStartTime = uptime()
+        lastCPSUpdate = clickStartTime
         clickerTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / Double(cps), repeats: true) { [weak self] _ in
-            self?.click()
+            MainActor.assumeIsolated { self?.click() }
         }
         notifyStatusChanged()
     }
@@ -111,19 +125,27 @@ final class AutoClicker {
         let limit = defaults.integer(forKey: "ClickLimit")
         if limited && clickCount >= limit { return stop() }
         let button = mouseButton
-        send(button, down: true)
-        send(button, down: false)
+        guard let down = mouseEvent(button, down: true),
+              let up = mouseEvent(button, down: false, at: down.location) else { return stop() }
+        post(down)
+        post(up)
         clickCount += 1
-        if limited && clickCount >= limit { stop() }
+        if limited && clickCount >= limit { return stop() }
+
+        // Sample completed pairs at most four times a second, on the same run loop.
+        guard let onCPSUpdate = onCPSUpdate else { return }
+        let now = uptime()
+        guard now - lastCPSUpdate >= 0.25 else { return }
+        lastCPSUpdate = now
+        onCPSUpdate(Double(clickCount) / (now - clickStartTime))
     }
 
-    private func send(_ button: CGMouseButton, down: Bool) {
+    private func mouseEvent(_ button: CGMouseButton, down: Bool, at location: CGPoint? = nil) -> CGEvent? {
         let type: CGEventType = button == .right
             ? (down ? .rightMouseDown : .rightMouseUp)
             : (down ? .leftMouseDown : .leftMouseUp)
-        guard let point = CGEvent(source: nil)?.location,
-              let event = CGEvent(mouseEventSource: nil, mouseType: type, mouseCursorPosition: point, mouseButton: button) else { return }
-        post(event)
+        guard let point = location ?? CGEvent(source: nil)?.location else { return nil }
+        return CGEvent(mouseEventSource: nil, mouseType: type, mouseCursorPosition: point, mouseButton: button)
     }
 
     private func notifyStatusChanged() {

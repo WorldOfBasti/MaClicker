@@ -2,11 +2,12 @@ import AppKit
 import Sauce
 import XCTest
 
+@MainActor
 final class HotkeyTests: XCTestCase {
     private let suite = "HotkeyTests.\(UUID().uuidString)"
     private lazy var defaults = UserDefaults(suiteName: suite)!
     private var clicks: [CGEventType] = []
-    private lazy var clicker = AutoClicker(defaults: defaults) { [weak self] in self?.clicks.append($0.type) }
+    private lazy var clicker = AutoClicker(defaults: defaults, post: { [weak self] in self?.clicks.append($0.type) })
 
     override func tearDown() {
         clicker.stop()
@@ -125,6 +126,7 @@ final class HotkeyTests: XCTestCase {
 
     func testLockReleasesOriginalButtonOnce() {
         configure(.lock)
+        clicker.onCPSUpdate = { _ in XCTFail("Lock does not generate clicks") }
         let down = event(.keyDown, .command), up = event(.keyUp)
         defaults.set(1, forKey: "MouseButtonIndex")
         send(down, event(.flagsChanged), event(.keyUp, code: Sauce.shared.keyCode(for: .a)))
@@ -167,5 +169,52 @@ final class HotkeyTests: XCTestCase {
         wait(for: [stopped], timeout: 2)
         XCTAssertEqual(clicks, [.rightMouseDown, .rightMouseUp, .rightMouseDown, .rightMouseUp])
         XCTAssertFalse(clicker.isActive)
+    }
+
+    func testCPSUsesCompletedPairsAndThrottlesUntilTheLimit() {
+        configure(.toggle)
+        defaults.set(100, forKey: "ClicksPerSecond")
+        defaults.set(true, forKey: "LimitEnabled")
+        defaults.set(5, forKey: "ClickLimit")
+        var now = 10.0
+        var completions = [10.125, 10.25, 10.375, 11.0, 11.5].makeIterator()
+        clicker = AutoClicker(defaults: defaults, uptime: { now }, post: { event in
+            if event.type == .leftMouseUp { now = completions.next() ?? now }
+        })
+        var updates: [Double?] = []
+        clicker.onCPSUpdate = { value in
+            XCTAssertTrue(Thread.isMainThread)
+            updates.append(value)
+        }
+        let stopped = expectation(forNotification: .clickerStatusChanged, object: nil) {
+            $0.userInfo?["isActive"] as? Bool == false
+        }
+        send(event(.keyDown, .command))
+        wait(for: [stopped], timeout: 2)
+
+        // Two pairs in 0.25s, four in 1s, then clear immediately on the final pair.
+        XCTAssertEqual(updates, [8, 4, nil])
+        XCTAssertEqual(now, 11.5)
+    }
+
+    func testHoldResetsCPSBetweenRuns() {
+        configure(.hold)
+        defaults.set(100, forKey: "ClicksPerSecond")
+        var now = 0.0
+        clicker = AutoClicker(defaults: defaults, uptime: { now }, post: { _ in })
+        var updates: [Double?] = []
+        for duration in [0.5, 1.0] {
+            now += 10
+            let sampled = expectation(description: "First completed click")
+            clicker.onCPSUpdate = { value in
+                updates.append(value)
+                if value != nil { sampled.fulfill() }
+            }
+            send(event(.keyDown, .command))
+            now += duration
+            wait(for: [sampled], timeout: 2)
+            send(event(.flagsChanged))
+        }
+        XCTAssertEqual(updates, [2, nil, 1, nil])
     }
 }

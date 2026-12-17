@@ -17,6 +17,7 @@ class MainViewController: NSViewController {
     @IBOutlet weak var limitStepper: NSStepper!
     
     var stopClicking: (() -> Void)?
+    var cpsDisplayChanged: ((Bool) -> Void)?
     var keyPopover: NSPopover!
     var updaterController: SPUStandardUpdaterController!
     
@@ -85,6 +86,10 @@ class MainViewController: NSViewController {
     
     @IBAction func modeOrButtonChanged(_ sender: Any) {
         stopClicking?()
+    }
+
+    @IBAction func toggleCPSDisplay(_ sender: NSButton) {
+        cpsDisplayChanged?(sender.state == .on)
     }
 
     /// Select activation key
