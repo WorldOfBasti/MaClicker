@@ -13,7 +13,7 @@
 		03638E302C9480F200128C61 /* AllowLimitTransformer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03638E2F2C9480F200128C61 /* AllowLimitTransformer.swift */; };
 		03638E332C95DC4C00128C61 /* ClickerMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03638E322C95DC4C00128C61 /* ClickerMode.swift */; };
 		851EB554273EE5820016F8CF /* KeyPopoverViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 851EB553273EE5820016F8CF /* KeyPopoverViewController.swift */; };
-		851EB556273F05080016F8CF /* KeyCodeToCharTransformer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 851EB555273F05080016F8CF /* KeyCodeToCharTransformer.swift */; };
+		851EB556273F05080016F8CF /* ActivationKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 851EB555273F05080016F8CF /* ActivationKey.swift */; };
 		85404CB0284AC1AE002B38F9 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 85404CB2284AC1AE002B38F9 /* Localizable.strings */; };
 		855698AE2737F80E0006B556 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 855698AD2737F80E0006B556 /* AppDelegate.swift */; };
 		855698B02737F80E0006B556 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 855698AF2737F80E0006B556 /* MainViewController.swift */; };
@@ -21,6 +21,11 @@
 		855698B52737F80F0006B556 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 855698B32737F80F0006B556 /* Main.storyboard */; };
 		85AFCCA1274305DA00F52832 /* ForceIntegerFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85AFCCA0274305DA00F52832 /* ForceIntegerFormatter.swift */; };
 		85FB18152741B29700597FE9 /* AllowCPSTransformer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85FB18142741B29700597FE9 /* AllowCPSTransformer.swift */; };
+		B1F930102ECD15B1007A7A9C /* HotkeyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1F930112ECD15B1007A7A9C /* HotkeyTests.swift */; };
+		B1F930122ECD15B1007A7A9C /* ActivationKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 851EB555273F05080016F8CF /* ActivationKey.swift */; };
+		B1F930132ECD15B1007A7A9C /* ClickerMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03638E322C95DC4C00128C61 /* ClickerMode.swift */; };
+		B1F930142ECD15B1007A7A9C /* AutoClicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03638E2D2C9466EF00128C61 /* AutoClicker.swift */; };
+		B1F930152ECD15B1007A7A9C /* Sauce in Frameworks */ = {isa = PBXBuildFile; productRef = 034F530E2C93B698005DD00B /* Sauce */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -28,7 +33,7 @@
 		03638E2F2C9480F200128C61 /* AllowLimitTransformer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllowLimitTransformer.swift; sourceTree = "<group>"; };
 		03638E322C95DC4C00128C61 /* ClickerMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickerMode.swift; sourceTree = "<group>"; };
 		851EB553273EE5820016F8CF /* KeyPopoverViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyPopoverViewController.swift; sourceTree = "<group>"; };
-		851EB555273F05080016F8CF /* KeyCodeToCharTransformer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyCodeToCharTransformer.swift; sourceTree = "<group>"; };
+		851EB555273F05080016F8CF /* ActivationKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivationKey.swift; sourceTree = "<group>"; };
 		85404CB1284AC1AE002B38F9 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		85404CB3284AC1B2002B38F9 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		855698AA2737F80E0006B556 /* MaClicker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MaClicker.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -41,6 +46,8 @@
 		8573C418274581E9000248F8 /* de */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = de; path = de.lproj/Main.storyboard; sourceTree = "<group>"; };
 		85AFCCA0274305DA00F52832 /* ForceIntegerFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForceIntegerFormatter.swift; sourceTree = "<group>"; };
 		85FB18142741B29700597FE9 /* AllowCPSTransformer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllowCPSTransformer.swift; sourceTree = "<group>"; };
+		B1F930112ECD15B1007A7A9C /* HotkeyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyTests.swift; sourceTree = "<group>"; };
+		B1F930162ECD15B1007A7A9C /* MaClickerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MaClickerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -53,13 +60,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B1F930172ECD15B1007A7A9C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1F930152ECD15B1007A7A9C /* Sauce in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		03290F362C93C06E00EF34EE /* Transformer */ = {
 			isa = PBXGroup;
 			children = (
-				851EB555273F05080016F8CF /* KeyCodeToCharTransformer.swift */,
 				85FB18142741B29700597FE9 /* AllowCPSTransformer.swift */,
 				03638E2F2C9480F200128C61 /* AllowLimitTransformer.swift */,
 			);
@@ -94,6 +108,7 @@
 		03638E312C95DC3900128C61 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				851EB555273F05080016F8CF /* ActivationKey.swift */,
 				03638E322C95DC4C00128C61 /* ClickerMode.swift */,
 			);
 			path = Models;
@@ -103,6 +118,7 @@
 			isa = PBXGroup;
 			children = (
 				855698AC2737F80E0006B556 /* MaClicker */,
+				B1F930182ECD15B1007A7A9C /* MaClickerTests */,
 				855698AB2737F80E0006B556 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -111,6 +127,7 @@
 			isa = PBXGroup;
 			children = (
 				855698AA2737F80E0006B556 /* MaClicker.app */,
+				B1F930162ECD15B1007A7A9C /* MaClickerTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -141,6 +158,14 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
+		B1F930182ECD15B1007A7A9C /* MaClickerTests */ = {
+			isa = PBXGroup;
+			children = (
+				B1F930112ECD15B1007A7A9C /* HotkeyTests.swift */,
+			);
+			path = MaClickerTests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -164,6 +189,25 @@
 			productName = MaClicker;
 			productReference = 855698AA2737F80E0006B556 /* MaClicker.app */;
 			productType = "com.apple.product-type.application";
+		};
+		B1F930192ECD15B1007A7A9C /* MaClickerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1F9301A2ECD15B1007A7A9C /* Build configuration list for PBXNativeTarget "MaClickerTests" */;
+			buildPhases = (
+				B1F9301B2ECD15B1007A7A9C /* Sources */,
+				B1F930172ECD15B1007A7A9C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MaClickerTests;
+			packageProductDependencies = (
+				034F530E2C93B698005DD00B /* Sauce */,
+			);
+			productName = MaClickerTests;
+			productReference = B1F930162ECD15B1007A7A9C /* MaClickerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -199,6 +243,7 @@
 			projectRoot = "";
 			targets = (
 				855698A92737F80E0006B556 /* MaClicker */,
+				B1F930192ECD15B1007A7A9C /* MaClickerTests */,
 			);
 		};
 /* End PBXProject section */
@@ -227,9 +272,20 @@
 				855698B02737F80E0006B556 /* MainViewController.swift in Sources */,
 				85AFCCA1274305DA00F52832 /* ForceIntegerFormatter.swift in Sources */,
 				855698AE2737F80E0006B556 /* AppDelegate.swift in Sources */,
-				851EB556273F05080016F8CF /* KeyCodeToCharTransformer.swift in Sources */,
+				851EB556273F05080016F8CF /* ActivationKey.swift in Sources */,
 				03638E332C95DC4C00128C61 /* ClickerMode.swift in Sources */,
 				03638E2E2C9466EF00128C61 /* AutoClicker.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B1F9301B2ECD15B1007A7A9C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1F930102ECD15B1007A7A9C /* HotkeyTests.swift in Sources */,
+				B1F930122ECD15B1007A7A9C /* ActivationKey.swift in Sources */,
+				B1F930132ECD15B1007A7A9C /* ClickerMode.swift in Sources */,
+				B1F930142ECD15B1007A7A9C /* AutoClicker.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -309,7 +365,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -365,7 +421,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -382,10 +438,11 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = MaClicker/MaClicker.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 3;
-				DEVELOPMENT_TEAM = C4G754RW48;
+				DEVELOPMENT_TEAM = S5XDVPQ9J6;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MaClicker/Info.plist;
@@ -397,7 +454,6 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 10.13;
 				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.worldofbasti.maclicker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -416,10 +472,11 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = MaClicker/MaClicker.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 3;
-				DEVELOPMENT_TEAM = C4G754RW48;
+				DEVELOPMENT_TEAM = S5XDVPQ9J6;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MaClicker/Info.plist;
@@ -431,12 +488,33 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 10.13;
 				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.worldofbasti.maclicker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B1F9301C2ECD15B1007A7A9C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.worldofbasti.maclicker.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B1F9301D2ECD15B1007A7A9C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.worldofbasti.maclicker.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
@@ -458,6 +536,15 @@
 			buildConfigurations = (
 				855698BA2737F80F0006B556 /* Debug */,
 				855698BB2737F80F0006B556 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B1F9301A2ECD15B1007A7A9C /* Build configuration list for PBXNativeTarget "MaClickerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1F9301C2ECD15B1007A7A9C /* Debug */,
+				B1F9301D2ECD15B1007A7A9C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
