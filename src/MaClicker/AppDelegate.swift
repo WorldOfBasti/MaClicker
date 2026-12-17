@@ -9,6 +9,7 @@
 import Cocoa
 
 @main
+@MainActor
 class AppDelegate: NSObject, NSApplicationDelegate {
     let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     let popover = NSPopover()
@@ -18,6 +19,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // Set default UserDefaults
         UserDefaults.standard.register(defaults: [
             "ClicksPerSecond": 10,
+            "ShowCPSInMenuBar": false,
             "LimitEnabled" : false,
             "ClickLimit": 100
         ])
@@ -28,12 +30,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         icon?.size = NSSize(width: 16, height: 16)
         icon?.isTemplate = true
         statusItem.button?.image = icon
+        statusItem.button?.font = .monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
         statusItem.button?.target = self
         statusItem.button?.action = #selector(togglePopOver)
         
         let storyBoard = NSStoryboard(name: "Main", bundle: nil)
         guard let viewController = storyBoard.instantiateController(withIdentifier: "ViewController") as? MainViewController else { fatalError("Unable to find ViewController!") }
         viewController.stopClicking = autoClicker.stop
+        viewController.cpsDisplayChanged = { [weak self] in self?.setCPSDisplay($0) }
+        setCPSDisplay(UserDefaults.standard.bool(forKey: "ShowCPSInMenuBar"))
         popover.contentViewController = viewController
         popover.behavior = .transient
         
@@ -47,7 +52,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             return event
         }
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [autoClicker] _ in
-            autoClicker.stop()
+            MainActor.assumeIsolated { autoClicker.stop() }
         }
         
         // Listen for clicker status changes
@@ -70,6 +75,22 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool {
         return true
+    }
+
+    private func setCPSDisplay(_ enabled: Bool) {
+        if enabled {
+            autoClicker.onCPSUpdate = { [weak self] in self?.displayCPS($0) }
+        } else {
+            autoClicker.onCPSUpdate = nil
+            displayCPS(nil)
+        }
+    }
+
+    private func displayCPS(_ cps: Double?) {
+        let title = cps.map { String.localizedStringWithFormat("%.2f", $0) } ?? ""
+        guard let button = statusItem.button, button.title != title else { return }
+        button.imagePosition = title.isEmpty ? .imageOnly : .imageLeading
+        button.title = title
     }
 
     /// Show/hide popover
