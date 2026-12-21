@@ -542,6 +542,7 @@
                     </view>
                     <connections>
                         <outlet property="activationKeyLabel" destination="mK0-F2-3ay" id="8EK-71-yWk"/>
+                        <outlet property="creditLabel" destination="DNQ-Va-jBj" id="Vx8-iw-uW6"/>
                         <outlet property="cpsStepper" destination="JnW-Dg-bBy" id="LvM-Q3-UfU"/>
                         <outlet property="cpsTextField" destination="3Wg-Ut-OfI" id="afW-vm-zpS"/>
                         <outlet property="limitStepper" destination="Aqe-jd-aN4" id="SFZ-Sr-kZa"/>

@@ -15,11 +15,16 @@ class MainViewController: NSViewController {
     @IBOutlet weak var limitTextField: NSTextField!
     @IBOutlet weak var cpsStepper: NSStepper!
     @IBOutlet weak var limitStepper: NSStepper!
+    @IBOutlet weak var creditLabel: NSTextField!
     
     var stopClicking: (() -> Void)?
     var cpsDisplayChanged: ((Bool) -> Void)?
+    let accessButton = NSButton(title: "", target: nil, action: nil)
+    var access = ClickAccess.missing {
+        didSet { if isViewLoaded { updateAccessButton() } }
+    }
     var keyPopover: NSPopover!
-    var updaterController: SPUStandardUpdaterController!
+    private let updaterController = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
     
     /// View did load
     override func viewDidLoad() {
@@ -52,17 +57,13 @@ class MainViewController: NSViewController {
         limitStepper.increment = 10
         limitStepper.maxValue = Double.infinity
         
-        // Check for accessibility permission
-        if !AXIsProcessTrusted() {
-            let result = shouldOpenSystemSettings()
-            
-            if result, let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
-                NSWorkspace.shared.open(url)
-            }
-        }
-        
-        // Check for updates
-        updaterController = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
+        accessButton.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(accessButton)
+        NSLayoutConstraint.activate([
+            accessButton.leadingAnchor.constraint(equalTo: creditLabel.leadingAnchor),
+            accessButton.centerYAnchor.constraint(equalTo: creditLabel.centerYAnchor)
+        ])
+        updateAccessButton()
     }
 
     override func viewWillAppear() {
@@ -70,20 +71,14 @@ class MainViewController: NSViewController {
         activationKeyLabel.stringValue = ActivationKey()?.title ?? ""
     }
 
-    /// Ask if accessibility settings should open
-    /// - Returns: Boolean indicating if user wants to open accessibility settings
-    private func shouldOpenSystemSettings() -> Bool {
-        let alert = NSAlert()
-        alert.alertStyle = .critical
-        alert.messageText = NSLocalizedString("accessibility_alert_message", comment: "")
-        alert.informativeText = NSLocalizedString("accessibility_alert_informative_text", comment: "")
-        alert.addButton(withTitle: NSLocalizedString("accessibility_alert_open_settings", comment: ""))
-        alert.addButton(withTitle: NSLocalizedString("accessibility_alert_ok", comment: ""))
-        
-        return alert.runModal() == .alertFirstButtonReturn
+    private func updateAccessButton() {
+        creditLabel.isHidden = access != .full
+        accessButton.isHidden = access == .full
+        accessButton.title = access == .limited
+            ? NSLocalizedString("setup.limited", comment: "")
+            : NSLocalizedString("setup.retry", comment: "")
     }
-    
-    
+
     @IBAction func modeOrButtonChanged(_ sender: Any) {
         stopClicking?()
     }
@@ -103,7 +98,7 @@ class MainViewController: NSViewController {
     
     /// Check for updates
     @IBAction func updateButtonClicked(_ sender: Any) {
-        updaterController?.checkForUpdates(self)
+        updaterController.checkForUpdates(self)
     }
     
     /// Quit application

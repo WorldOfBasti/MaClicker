@@ -7,8 +7,27 @@
   
 */
 
-// Accessibility alert
-"accessibility_alert_message" = "Permission for accessibility required";
-"accessibility_alert_informative_text" = "MaClicker needs permissions for accessibility to work.";
-"accessibility_alert_ok" = "Ok";
-"accessibility_alert_open_settings" = "Open settings";
+// Click setup
+"setup.title" = "Allow automatic clicks";
+"setup.reason" = "Use your shortcut in other apps.";
+"setup.later" = "Not Now";
+"setup.settings" = "Open System Settings";
+"setup.preferences" = "Open System Preferences";
+"setup.retry" = "Allow Clicks…";
+"setup.limited" = "Limited Access…";
+
+// macOS 12 through 27.2
+"setup.unlock" = "In **Accessibility**, click the lock to make changes.";
+"setup.check" = "Check the box next to **MaClicker**.";
+"setup.accessibility" = "In **Accessibility**, turn on **MaClicker**.";
+"setup.deviceControl" = "In **Device Control and Data Access**, turn on **MaClicker**.";
+"setup.missing" = "If MaClicker is missing, click **+** to add it.";
+
+// macOS 27.3 and later
+"setup.add" = "In **System & App Protection Override**, click **+** and select **MaClicker**.";
+"setup.choose" = "**Choose Apps** limits access to selected apps.\n**Override System Protections** grants full control of your Mac.";
+"setup.review" = "Click **OK** for each warning you accept.";
+"setup.limitedTitle" = "Limited access";
+"setup.limitedReason" = "Your shortcut or clicks may not work in every app.";
+"setup.details" = "Click the info button next to **MaClicker**.";
+"setup.manage" = "Review the selected apps or turn on **Control Your Entire Mac and All Apps**.";

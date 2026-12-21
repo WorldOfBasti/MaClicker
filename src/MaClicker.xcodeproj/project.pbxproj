@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5011964D83904E59B05BD628 /* ClickAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = E547441E75AF42AD91D02ACD /* ClickAccess.swift */; };
+		82C7E65E5D6746E29235A361 /* ClickAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = E547441E75AF42AD91D02ACD /* ClickAccess.swift */; };
+		7DC93A6DE7FC4A68958C9519 /* ClickSetupPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C92EE7C8447A09B441208 /* ClickSetupPanel.swift */; };
+		C53C267F6C114BF8A330CA30 /* ClickAccessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40360F9129546CAB089BD66 /* ClickAccessTests.swift */; };
 		034F53092C93B5F1005DD00B /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 034F53082C93B5F1005DD00B /* Sparkle */; };
 		034F530F2C93B698005DD00B /* Sauce in Frameworks */ = {isa = PBXBuildFile; productRef = 034F530E2C93B698005DD00B /* Sauce */; };
 		03638E2E2C9466EF00128C61 /* AutoClicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03638E2D2C9466EF00128C61 /* AutoClicker.swift */; };
@@ -29,6 +33,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		E547441E75AF42AD91D02ACD /* ClickAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickAccess.swift; sourceTree = "<group>"; };
+		A71C92EE7C8447A09B441208 /* ClickSetupPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickSetupPanel.swift; sourceTree = "<group>"; };
+		B40360F9129546CAB089BD66 /* ClickAccessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickAccessTests.swift; sourceTree = "<group>"; };
 		03638E2D2C9466EF00128C61 /* AutoClicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoClicker.swift; sourceTree = "<group>"; };
 		03638E2F2C9480F200128C61 /* AllowLimitTransformer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllowLimitTransformer.swift; sourceTree = "<group>"; };
 		03638E322C95DC4C00128C61 /* ClickerMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickerMode.swift; sourceTree = "<group>"; };
@@ -93,6 +100,7 @@
 			children = (
 				855698AF2737F80E0006B556 /* MainViewController.swift */,
 				851EB553273EE5820016F8CF /* KeyPopoverViewController.swift */,
+				A71C92EE7C8447A09B441208 /* ClickSetupPanel.swift */,
 			);
 			path = ViewController;
 			sourceTree = "<group>";
@@ -109,6 +117,7 @@
 			isa = PBXGroup;
 			children = (
 				851EB555273F05080016F8CF /* ActivationKey.swift */,
+				E547441E75AF42AD91D02ACD /* ClickAccess.swift */,
 				03638E322C95DC4C00128C61 /* ClickerMode.swift */,
 			);
 			path = Models;
@@ -162,6 +171,7 @@
 			isa = PBXGroup;
 			children = (
 				B1F930112ECD15B1007A7A9C /* HotkeyTests.swift */,
+				B40360F9129546CAB089BD66 /* ClickAccessTests.swift */,
 			);
 			path = MaClickerTests;
 			sourceTree = "<group>";
@@ -275,6 +285,8 @@
 				851EB556273F05080016F8CF /* ActivationKey.swift in Sources */,
 				03638E332C95DC4C00128C61 /* ClickerMode.swift in Sources */,
 				03638E2E2C9466EF00128C61 /* AutoClicker.swift in Sources */,
+				5011964D83904E59B05BD628 /* ClickAccess.swift in Sources */,
+				7DC93A6DE7FC4A68958C9519 /* ClickSetupPanel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -286,6 +298,8 @@
 				B1F930122ECD15B1007A7A9C /* ActivationKey.swift in Sources */,
 				B1F930132ECD15B1007A7A9C /* ClickerMode.swift in Sources */,
 				B1F930142ECD15B1007A7A9C /* AutoClicker.swift in Sources */,
+				82C7E65E5D6746E29235A361 /* ClickAccess.swift in Sources */,
+				C53C267F6C114BF8A330CA30 /* ClickAccessTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
