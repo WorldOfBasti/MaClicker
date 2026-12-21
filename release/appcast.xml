@@ -1,0 +1,23 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>MaClicker</title>
+        <item>
+            <title>1.2.0</title>
+            <description><![CDATA[
+                <p>Thank you for using MaClicker. I'm constantly developing my applications to improve their usage. In this update I have made the following changes:</p>
+                <ul>
+                    <li>New Hold-mode which clicks while activation key is held.</li>
+                    <li>The previous Hold-mode is now the Lock-mode.</li>
+                    <li>Fixed issues with activation key across different keyboard layouts.</li>
+                </ul>
+                <p>MaClicker is completely open source and can be found at my <a href="https://github.com/WorldOfBasti/MaClicker" target="_blank">Github repository</a>. If you found any bugs, feature requests or other ideas, feel free to create an issue/pull request.</p>
+            ]]></description>
+            <pubDate>Sat, 14 Sep 2024 20:15:43 +0200</pubDate>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>10.13</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/WorldOfBasti/MaClicker/releases/download/1.2.0/MaClicker.zip" length="5025553" type="application/octet-stream" sparkle:edSignature="2N2L+JNv4zuPz6yX7GtjVYEEfH+duuyYTWR1JMPvd1vHD1gxjJykyIV/BgLq4zwJ4bAAShp1VTKIUUaD73ZDAQ=="/>
+        </item>
+    </channel>
+</rss>

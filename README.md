@@ -10,7 +10,7 @@ Two languages are currently supported:
 ## Usage
 
 ### Installation
-[Download the DMG](https://github.com/WorldOfBasti/MaClicker/releases), open it and drag MaClicker to Applications. Open MaClicker and follow the setup window to allow automatic clicks in other apps.
+[Download MaClicker.dmg](https://github.com/WorldOfBasti/MaClicker/releases/latest/download/MaClicker.dmg), open it and drag MaClicker to Applications. Open MaClicker from Applications and follow the setup window to allow automatic clicks in other apps.
 
 | macOS | Where to allow MaClicker |
 | --- | --- |
@@ -55,6 +55,8 @@ If you want to build MaClicker from source, follow these steps:
 - Download the source code
 - Open the project with xCode
 - Build the project
+
+For maintainers, see [Preparing a GitHub release](release/README.md).
 
 ## Acknowledgements
 - The [Sauce project](https://github.com/Clipy/Sauce), it helps me using keyCodes with different keyboard layouts.
