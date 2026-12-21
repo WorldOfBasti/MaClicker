@@ -7,8 +7,27 @@
 
 */
 
-// Accessibility alert
-"accessibility_alert_message" = "Berechtigung für Bedienungs­hilfen benötigt";
-"accessibility_alert_informative_text" = "MaClicker benötigt die Berechtigung auf Bedienungshilfen, um zu funktionieren.";
-"accessibility_alert_ok" = "Ok";
-"accessibility_alert_open_settings" = "Zu den Einstellungen";
+// Click setup
+"setup.title" = "Automatische Klicks erlauben";
+"setup.reason" = "Klicke per Tastenkürzel in anderen Apps.";
+"setup.later" = "Später";
+"setup.settings" = "Systemeinstellungen öffnen";
+"setup.preferences" = "Systemeinstellungen öffnen";
+"setup.retry" = "Klicks erlauben …";
+"setup.limited" = "Eingeschränkter Zugriff …";
+
+// macOS 12 through 27.2
+"setup.unlock" = "Klicke unter **„Bedienungshilfen“** auf das Schloss.";
+"setup.check" = "Setze das Häkchen neben **MaClicker**.";
+"setup.accessibility" = "Aktiviere **MaClicker** unter **„Bedienungshilfen“**.";
+"setup.deviceControl" = "Aktiviere **MaClicker** unter **„Gerätesteuerung und Datenzugriff“**.";
+"setup.missing" = "Fehlt MaClicker? Füge die App mit **+** hinzu.";
+
+// macOS 27.3 and later
+"setup.add" = "Klicke unter **„Umgehen von Schutzfunktionen für System und Apps“** auf **+** und wähle **MaClicker**.";
+"setup.choose" = "**„Apps“** begrenzt den Zugriff auf einzelne Apps.\n**„Schutzfunktionen des Systems umgehen“** gibt MaClicker die Kontrolle über deinen Mac.";
+"setup.review" = "Bestätige jeden Hinweis mit **OK**, wenn du zustimmst.";
+"setup.limitedTitle" = "Eingeschränkter Zugriff";
+"setup.limitedReason" = "Tastenkürzel und Klicks funktionieren eventuell nur in ausgewählten Apps.";
+"setup.details" = "Klicke neben **MaClicker** auf die Infotaste.";
+"setup.manage" = "Prüfe die ausgewählten Apps oder aktiviere **„Den gesamten Mac und alle Apps steuern“**.";

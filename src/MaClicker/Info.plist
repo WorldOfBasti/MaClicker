@@ -7,10 +7,10 @@
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUFeedURL</key>
-	<string>https://bastian-aunkofer.com/maclicker-updater/appcast.xml</string>
+	<string>https://github.com/WorldOfBasti/MaClicker/releases/latest/download/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>FtmKOHFebOh+4/hlgsOGPHrDWpyUn/mK4FF895IYJKA=</string>
 	<key>SUScheduledCheckInterval</key>
-	<integer>3600</integer>
+	<integer>86400</integer>
 </dict>
 </plist>

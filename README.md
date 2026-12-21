@@ -10,8 +10,18 @@ Two languages are currently supported:
 ## Usage
 
 ### Installation
-Download the .dmg file [of the release page](https://github.com/WorldOfBasti/MaClicker/releases), open it and copy the .app file to your applications folder. Open it, it should pop up in your menubar. Don't forget to add MaClicker to the accessibility permissions in the System Preferences: <br>
-System Preferences -> Security & Privacy -> Privacy -> Accessibility
+[Download MaClicker.dmg](https://github.com/WorldOfBasti/MaClicker/releases/latest/download/MaClicker.dmg), open it and drag MaClicker to Applications. Open MaClicker from Applications and follow the setup window to allow automatic clicks in other apps.
+
+| macOS | Where to allow MaClicker |
+| --- | --- |
+| 27.3 and later | System Settings → Privacy & Security → System & App Protection Override |
+| 27.0–27.2 | System Settings → Privacy & Security → Device Control and Data Access |
+| 13–26 | System Settings → Privacy & Security → Accessibility |
+| 12 | System Preferences → Security & Privacy → Privacy → Accessibility |
+
+If MaClicker is missing, click **+** to add it. On macOS 27.3 and later, **Choose Apps** limits access to the apps you select. Some shortcuts or clicks may be blocked. **Override System Protections** grants full control of your Mac. [Review what this allows](https://support.apple.com/en-us/149699) before confirming.
+
+To finish setup later, click the MaClicker menu bar icon and choose **Allow Clicks…** or **Limited Access…**.
 
 ### Select mode
 Currently, you can choose between three modes:
@@ -45,6 +55,8 @@ If you want to build MaClicker from source, follow these steps:
 - Download the source code
 - Open the project with xCode
 - Build the project
+
+For maintainers, see [Preparing a GitHub release](release/README.md).
 
 ## Acknowledgements
 - The [Sauce project](https://github.com/Clipy/Sauce), it helps me using keyCodes with different keyboard layouts.
