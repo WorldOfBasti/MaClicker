@@ -3,6 +3,22 @@
     <channel>
         <title>MaClicker</title>
         <item>
+            <title>1.3.0</title>
+            <pubDate>Mon, 21 Dec 2026 23:48:40 +0100</pubDate>
+            <sparkle:version>4</sparkle:version>
+            <sparkle:shortVersionString>1.3.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<ul>
+    <li>Use shortcuts with multiple modifier keys, such as Control, Option and K.</li>
+    <li>See when MaClicker is active and optionally show clicks per second in the menu bar.</li>
+    <li>Follow clearer setup instructions to allow clicks on your version of macOS.</li>
+    <li>Get updates directly from GitHub Releases.</li>
+</ul>
+<p>MaClicker 1.3.0 requires macOS 12 or later.</p>
+]]></description>
+            <enclosure url="https://github.com/WorldOfBasti/MaClicker/releases/download/1.3.0/MaClicker.dmg" length="1617460" type="application/octet-stream" sparkle:edSignature="PKdAcgp27VLDZ/Amei3Zn3QyZh1u3h/eKbr8eOV/9lPboamSWFuME85unFoID/LDRbFviTNbv4aP7Cg/cT4gDA=="/>
+        </item>
+        <item>
             <title>1.2.0</title>
             <description><![CDATA[
                 <p>Thank you for using MaClicker. I'm constantly developing my applications to improve their usage. In this update I have made the following changes:</p>
